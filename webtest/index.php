@@ -4,7 +4,8 @@ require_once __DIR__ . "/../vendor/autoload.php";
 
 if (!isset($_REQUEST['turnoff'])) {   // Just for turnoff the session
     $sessionConfig = (new \ByJG\Session\SessionConfig('api.com.br'))
-        ->withSecret('1234567890')
+        ->withSecret('c2VjcmV0S2V5X3RoaXNfaXNfYV92ZXJ5X2xvbmdfc2VjcmV0X2tleV90aGF0X2lzXzY0X2J5dGVzX2xvbmchIQ==')
+        ->withSecureCookie(false)
         ->replaceSessionHandler();
     $handler = new \ByJG\Session\JwtSession($sessionConfig);
 } else {
