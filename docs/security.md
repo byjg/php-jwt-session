@@ -46,13 +46,26 @@ Set appropriate timeout values based on your application's security requirements
 
 ### 4. Cookie Security
 
+The session cookie is sent with `Secure`, `HttpOnly` and `SameSite=Lax` by default.
+Browsers do not return a `Secure` cookie over plain HTTP, so a site that is not served over
+HTTPS must call `withSecureCookie(false)`. See [Cookie Security](configuration.md#cookie-security).
+
 When configuring cookies:
 - Use specific domain paths to limit cookie scope
 - Consider the domain scope carefully (`.example.com` vs `example.com`)
 - Keep the `Secure` attribute on outside local development; the JWT signature prevents forgery, not the replay of a captured cookie
 - Use `withSameSite('Strict')` if the session is not needed when arriving from other sites
 
-### 5. Consider RSA Keys for Enhanced Security
+### 5. Session Contexts Are Isolated
+
+The token records the session context it was issued for, and `read()` rejects a token whose
+context does not match. A token from one context (e.g. `default`) copied into the cookie of
+another (e.g. `admin`) is not accepted, even when both share the same secret and server name.
+
+Tokens issued before 6.0.1 carry no context and are rejected, so existing sessions end once
+on upgrade.
+
+### 6. Consider RSA Keys for Enhanced Security
 
 For applications requiring higher security, use RSA private/public keys instead of shared secrets:
 
@@ -71,6 +84,7 @@ This provides:
 - **Server-side Storage Issues**: No server-side session storage required
 - **Scaling Issues**: Works seamlessly across multiple servers
 - **Token Tampering**: JWT signature prevents token modification
+- **Cross-Context Replay**: A token is only accepted by the session context it was issued for
 
 ## What JWT Sessions Don't Protect Against
 
@@ -84,6 +98,7 @@ This provides:
 The library throws `JwtSessionException` in the following cases:
 - Invalid SessionConfig instance provided
 - Session already started when trying to replace handler
+- Invalid `SameSite` value passed to `withSameSite()`
 - Invalid serialized session data format
 
 Always implement proper exception handling in production code.

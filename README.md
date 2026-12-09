@@ -96,7 +96,9 @@ $handler = new \ByJG\Session\JwtSession($sessionConfig);
 session_set_save_handler($handler, true);
 ```
 
-For complete configuration options including cookie domains and automatic session handler replacement, see [Configuration](docs/configuration.md).
+The session cookie is `Secure` by default: a site served over plain HTTP must call `withSecureCookie(false)`.
+
+For complete configuration options including cookie domains, the `Secure` and `SameSite` attributes, and automatic session handler replacement, see [Configuration](docs/configuration.md).
 
 ### Using RSA Private/Public Keys
 
@@ -151,7 +153,7 @@ $sessionConfig = (new \ByJG\Session\SessionConfig('example.com'))
 $handler = new \ByJG\Session\JwtSession($sessionConfig);
 ```
 
-For more details about RSA keys and how to generate them, see [RSA Keys](docs/rsa-keys.md) and https://github.com/byjg/jwt-wrapper
+For more details about RSA keys and how to generate them, see [RSA Keys](docs/rsa-keys.md) and https://opensource.byjg.com/docs/php/jwt-wrapper
 
 ## Installation
 

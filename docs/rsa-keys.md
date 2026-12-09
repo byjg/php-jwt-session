@@ -62,7 +62,7 @@ $handler = new \ByJG\Session\JwtSession($sessionConfig);
 ## Generating RSA Keys
 
 If you want to know more details about how to create RSA Public/Private Keys, visit:
-https://github.com/byjg/jwt-wrapper
+https://opensource.byjg.com/docs/php/jwt-wrapper
 
 ## Benefits of RSA Keys
 

@@ -1,5 +1,33 @@
 # Changelog - Version 6.0
 
+## 6.0.1
+
+Security fixes. Both change behaviour; read "What you must do" before upgrading.
+
+### Changes
+
+- The session cookie is now sent with `Secure` and `SameSite=Lax` by default.
+  It used to be hardcoded to non-`Secure`, with no `SameSite`, and neither could be
+  configured. `HttpOnly` is still set. Two new `SessionConfig` methods control it:
+  `withSecureCookie(bool $secure = true)` and `withSameSite(string $sameSite)`
+  (`Strict`, `Lax` or `None`; any other value throws `JwtSessionException`).
+- The JWT now carries the session context it was issued for, and `read()` rejects a
+  token whose context does not match. Before, the context only changed the cookie name,
+  so a token from one context (e.g. `default`) could be copied into the cookie of
+  another (e.g. `admin`) and was accepted when both shared the secret and server name.
+- Documentation no longer describes the token as encrypted: it is signed, and its
+  payload is readable with both shared secrets and RSA keys.
+
+### What you must do
+
+- **Sites served over plain HTTP** must call `withSecureCookie(false)`, otherwise the
+  browser does not send the cookie back and the session is lost on every request.
+  Sites on HTTPS need no change.
+- **Existing sessions end once on upgrade.** Tokens issued by 6.0.0 have no context and
+  are rejected, so every user starts a new session (logged-in users are logged out once).
+- If you rely on the session cookie being sent on cross-site requests, set
+  `withSameSite('None')` (requires `Secure`).
+
 ## Overview
 
 Version 6.0 is a major release that updates the library for modern PHP standards, improves compatibility with the latest jwt-wrapper library, and adds comprehensive documentation. This release includes breaking changes that require code updates when upgrading from version 4.x.
@@ -172,7 +200,7 @@ Review the new comprehensive documentation in the `docs/` folder to take advanta
 
 - **No runtime behavior changes**: Sessions work the same way in 6.0 as in 4.x
 - **Backward compatible for standard usage**: Basic session configuration requires no code changes
-- **JWT tokens remain compatible**: Existing sessions will continue to work after upgrade
+- **JWT tokens remain compatible**: Existing sessions will continue to work after the upgrade to 6.0.0 (until 6.0.1, which ends them once; see above)
 - **Enhanced security**: Consider reviewing the new security documentation for best practices
 
 ## Dependencies

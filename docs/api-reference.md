@@ -245,6 +245,14 @@ Get the cookie domain.
 
 Get the cookie path.
 
+##### `isCookieSecure(): bool`
+
+Check if the cookie is sent with the `Secure` attribute.
+
+##### `getCookieSameSite(): string`
+
+Get the `SameSite` attribute of the cookie.
+
 ##### `getKey(): ?JwtKeyInterface`
 
 Get the JWT key interface instance.
@@ -268,6 +276,7 @@ Exception class for JWT session errors.
 **Use cases:**
 - Invalid SessionConfig provided
 - Session already started
+- Invalid `SameSite` value passed to `withSameSite()`
 - Invalid serialized session data
 
 ## Example Usage
