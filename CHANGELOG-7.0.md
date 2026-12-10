@@ -1,20 +1,17 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Breaking Changes
 
 - The session cookie is now sent with `Secure` and `SameSite=Lax`. It used to be
   hardcoded to non-`Secure`, with no `SameSite`, and neither could be configured.
   Sites served over plain HTTP lose their session unless they call
-  `withSecureCookie(false)`. Use `withSameSite()` to change the `SameSite` value.
+  `withSecureCookie(false)`. Use `withSameSite()` to change the `SameSite` value (GHSA-7767-cc3q-53hr).
 - The JWT now carries the session context it was issued for, and `read()` rejects a
   token whose context does not match. Before, the context only changed the cookie name,
   so a token from one context (e.g. `default`) could be copied into the cookie of
   another (e.g. `admin`) and was accepted when both shared the secret and server name.
-  Tokens issued by earlier versions have no context and are rejected, so existing
-  sessions end once on upgrade.
+  Tokens issued before 6.0.1 have no context and are rejected, so upgrading from 6.0.0 or
+  earlier ends existing sessions once; 6.0.1 tokens are accepted (GHSA-jx8j-hhgg-xfvq).
 
 ## Requirements
 
@@ -24,9 +21,6 @@
 ### ByJG dependencies
 
 - `byjg/jwt-wrapper` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
 
 ## Toolchain
 
